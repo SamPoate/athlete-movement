@@ -78,6 +78,11 @@ export default function Home() {
     };
   }, [cardId]);
 
+  // A TV can come back from a reload on a class that has since been deleted: drop back to the picker.
+  useEffect(() => {
+    if (cardId && classes.length && !classes.some(c => c.id === cardId)) dispatch(setCardId(null));
+  }, [cardId, classes, dispatch]);
+
   const getClassStyles = (title?: string) => {
     let color = 'text-white';
     let image = huckle;
@@ -143,7 +148,7 @@ export default function Home() {
                 <button
                   key={index}
                   className={cn(
-                    'relative flex justify-center items-center w-[calc(50%_-_1rem)] px-16 pt-8 pb-10 mb-8 bg-neutral-700 hover:bg-neutral-400 cursor-pointer shadow-md rounded-md overflow-hidden'
+                    'relative flex justify-center items-center w-[calc(50%-1rem)] px-16 pt-8 pb-10 mb-8 bg-neutral-700 hover:bg-neutral-400 cursor-pointer shadow-md rounded-md overflow-hidden'
                   )}
                   onClick={() => dispatch(setCardId(item.id))}
                 >

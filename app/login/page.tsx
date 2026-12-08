@@ -39,7 +39,7 @@ export default function LoginPage() {
 
   return (
     <Layout>
-      <div className='flex justify-center items-center flex-grow pb-20'>
+      <div className='flex justify-center items-center grow pb-20'>
         <Card className='w-96'>
           <CardHeader className='space-y-1'>
             <CardTitle className='text-2xl text-center'>Sign In</CardTitle>

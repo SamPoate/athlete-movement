@@ -97,7 +97,7 @@ export const Layout: React.FC<LayoutProps> = ({ children }) => {
             <div className='matrix-rain' />
           </div>
         )}
-        <main className='flex flex-col flex-grow z-10'>{children}</main>
+        <main className='flex flex-col grow z-10'>{children}</main>
         {/* Christmas snowfall, light enough to read the board through */}
         {theme === 'christmas' && !reduceMotion && (
           <Snowfall
