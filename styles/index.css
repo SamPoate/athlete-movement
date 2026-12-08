@@ -207,6 +207,21 @@
   --theme-font-display: var(--font-orbitron), monospace;
 }
 
+/* Theme: Christmas - Evergreen, berry red and gold */
+.theme-christmas {
+  --theme-bg: #0c2a1e;
+  --theme-bg-secondary: #8b1a1f;
+  --theme-card-bg: rgba(12, 42, 30, 0.7);
+  --theme-accent: #f6c453;
+  --theme-accent-secondary: #e5484d;
+  --theme-text: #fdfbf5;
+  --theme-text-muted: #f3d9a4;
+  --theme-border: rgba(246, 196, 83, 0.35);
+  --theme-divider: linear-gradient(90deg, transparent, #e5484d, #f6c453, #e5484d, transparent);
+  --theme-font: var(--font-inter), system-ui, sans-serif;
+  --theme-font-display: var(--font-inter), system-ui, sans-serif;
+}
+
 /* Workout animations */
 @keyframes ticker {
   0% {
@@ -382,6 +397,12 @@
 /* Vaporwave glow */
 .theme-vaporwave .retro-glow {
   text-shadow: 2px 2px 0 #ff71ce, -1px -1px 0 #00fff9;
+}
+
+/* Christmas: a soft drop shadow keeps gold text crisp under the snow */
+.theme-christmas .retro-glow,
+.theme-christmas .retro-title {
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
 }
 
 /* Matrix glow */
