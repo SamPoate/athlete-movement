@@ -86,10 +86,15 @@
 
   --leading-tight: 1.2;
 
+  /* These sizes inherited the 1.5 body line height in Tailwind 3; v4 would set 1, so keep 1.5. */
   --text-5xl: 3rem;
+  --text-5xl--line-height: 1.5;
   --text-6xl: 3.5rem;
+  --text-6xl--line-height: 1.5;
   --text-7xl: 3.75rem;
+  --text-7xl--line-height: 1.5;
   --text-8xl: 4rem;
+  --text-8xl--line-height: 1.5;
 
   --shadow-small: 0 5px 10px rgba(0, 0, 0, 0.12);
   --shadow-medium: 0 8px 30px rgba(0, 0, 0, 0.12);

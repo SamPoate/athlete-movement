@@ -68,18 +68,18 @@
 First, run the development server:
 
 ```bash
-yarn dev
+pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
 ### Prerequisites
 
-This is an example of how to list things you need to use the software and how to install them.
-
-- Yarn
+- Node 26 (the version Vercel builds with, set in `package.json` under `engines`)
+- pnpm 11, which Corepack installs from `package.json` (Node 25 and later no longer bundle Corepack)
   ```sh
-  npm install --global yarn
+  npm install --global corepack
+  corepack enable
   ```
 
 ### Installation
@@ -88,9 +88,9 @@ This is an example of how to list things you need to use the software and how to
    ```sh
    git clone https://github.com/sampoate/athlete-movement.git
    ```
-2. Install NPM packages via Yarn
+2. Install packages
    ```sh
-   yarn install
+   pnpm install
    ```
 3. Enter appropiate firebase credentials to .env.local
    ```sh
