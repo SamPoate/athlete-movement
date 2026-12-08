@@ -1,25 +1,23 @@
 import Image from 'next/image';
-import Alert from './Alert';
 import Footer from './Footer';
 import GymTicker from './GymTicker';
-import Meta from './Meta';
 import logo from '@image/logos/logo_lg.png';
 import { useTypedSelector } from '@redux/store';
 import cn from 'classnames';
+import Snowfall from 'react-snowfall';
+import { useMediaQuery } from 'usehooks-ts';
 
 interface LayoutProps {
   children: React.ReactNode;
-  preview?: boolean;
 }
 
-export const Layout: React.FC<LayoutProps> = ({ children, preview }) => {
+export const Layout: React.FC<LayoutProps> = ({ children }) => {
   const theme = useTypedSelector(state => state.app.theme);
+  const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
 
   return (
     <>
-      <Meta />
       <div className={cn('flex flex-col h-screen theme-text theme-bg theme-font', `theme-${theme}`)}>
-        <Alert preview={preview} />
         <div className='fixed h-full w-full theme-bg'>
           <Image
             src={logo}
@@ -99,7 +97,18 @@ export const Layout: React.FC<LayoutProps> = ({ children, preview }) => {
             <div className='matrix-rain' />
           </div>
         )}
-        <main className='flex flex-col flex-grow z-10'>{children}</main>
+        <main className='flex flex-col grow z-10'>{children}</main>
+        {/* Christmas snowfall, light enough to read the board through */}
+        {theme === 'christmas' && !reduceMotion && (
+          <Snowfall
+            snowflakeCount={50}
+            radius={[1, 3.5]}
+            speed={[0.4, 1.4]}
+            wind={[-0.4, 1]}
+            opacity={[0.4, 0.9]}
+            style={{ position: 'fixed', inset: 0, zIndex: 20 }}
+          />
+        )}
         <Footer />
         <GymTicker />
       </div>

@@ -36,10 +36,8 @@ export const GymTicker: React.FC = () => {
   };
 
   useEffect(() => {
-    if (!cardId || !isAprilFools()) {
-      setIsVisible(false);
-      return;
-    }
+    // Outside April Fools' Day, or with no board open, nothing is scheduled; the render guard below hides any headline.
+    if (!cardId || !isAprilFools()) return;
 
     // Random chance to show ticker (roughly every 2-5 minutes on average)
     const checkInterval = setInterval(() => {
@@ -73,7 +71,7 @@ export const GymTicker: React.FC = () => {
   return (
     <div className='fixed bottom-0 left-0 right-0 z-50 bg-red-600 text-white py-2 overflow-hidden'>
       <div className='flex items-center'>
-        <span className='bg-white text-red-600 font-bold px-3 py-1 text-sm uppercase tracking-wider flex-shrink-0 ml-2'>
+        <span className='bg-white text-red-600 font-bold px-3 py-1 text-sm uppercase tracking-wider shrink-0 ml-2'>
           Breaking
         </span>
         <div className='animate-ticker whitespace-nowrap font-semibold text-lg ml-4'>

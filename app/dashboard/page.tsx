@@ -227,7 +227,7 @@ export default function DashboardPage() {
       <div className='flex flex-col p-2 lg:p-5 gap-5'>
         {classes[activeClassId] ? (
           <Card className='shadow-xl border-t-4 border-t-neutral-800 overflow-hidden'>
-            <CardHeader className='bg-gradient-to-br from-neutral-800 via-neutral-900 to-black text-white py-6 relative overflow-hidden'>
+            <CardHeader className='bg-linear-to-br from-neutral-800 via-neutral-900 to-black text-white py-6 relative overflow-hidden'>
               <CardTitle className='text-center text-3xl font-bold tracking-tight relative z-10'>Class Editor</CardTitle>
             </CardHeader>
             <CardContent className='flex flex-col gap-6 pt-6'>
@@ -387,7 +387,7 @@ export default function DashboardPage() {
           </Card>
         ) : (
           <Card className='shadow-xl border-t-4 border-t-neutral-800 overflow-hidden'>
-            <CardHeader className='bg-gradient-to-br from-neutral-800 via-neutral-900 to-black text-white py-6 relative overflow-hidden'>
+            <CardHeader className='bg-linear-to-br from-neutral-800 via-neutral-900 to-black text-white py-6 relative overflow-hidden'>
               <CardTitle className='text-center text-3xl font-bold tracking-tight relative z-10'>Classes</CardTitle>
             </CardHeader>
             <CardContent className='flex flex-col gap-6 pt-6'>

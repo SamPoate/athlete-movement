@@ -1,6 +1,123 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+@custom-variant dark (&:is(.dark *));
+
+@utility container {
+  margin-inline: auto;
+  padding-inline: 2rem;
+  @media (width >= --theme(--breakpoint-sm)) {
+    max-width: none;
+  }
+  @media (width >= 1400px) {
+    max-width: 1400px;
+  }
+}
+
+@theme {
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --color-accent-1: #fafafa;
+  --color-accent-2: #eaeaea;
+  --color-accent-7: #333;
+  --color-success: #0070f3;
+  --color-cyan: #79ffe1;
+  --color-am-blue: #029ddd;
+  --color-am-red: #d70101;
+  --color-am-yellow: #faf802;
+
+  --color-neutral-50: #fafafa;
+  --color-neutral-100: #f5f5f5;
+  --color-neutral-200: #e5e5e5;
+  --color-neutral-300: #d4d4d4;
+  --color-neutral-400: #a3a3a3;
+  --color-neutral-500: #737373;
+  --color-neutral-600: #525252;
+  --color-neutral-700: #404040;
+  --color-neutral-800: #262626;
+  --color-neutral-900: #171717;
+
+  --color-fuchsia-50: #fdf4ff;
+  --color-fuchsia-100: #fae8ff;
+  --color-fuchsia-200: #f5d0fe;
+  --color-fuchsia-300: #f0abfc;
+  --color-fuchsia-400: #e879f9;
+  --color-fuchsia-500: #d946ef;
+  --color-fuchsia-600: #c026d3;
+  --color-fuchsia-700: #a21caf;
+  --color-fuchsia-800: #86198f;
+  --color-fuchsia-900: #701a75;
+
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  --tracking-tighter: -0.04em;
+
+  --leading-tight: 1.2;
+
+  --text-5xl: 3rem;
+  --text-6xl: 3.5rem;
+  --text-7xl: 3.75rem;
+  --text-8xl: 4rem;
+
+  --shadow-small: 0 5px 10px rgba(0, 0, 0, 0.12);
+  --shadow-medium: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+
+  /* Tailwind v4 gives buttons the default cursor; keep v3's pointer for the dashboard and picker. */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+}
 
 @layer base {
   :root {
@@ -207,6 +324,21 @@
   --theme-font-display: var(--font-orbitron), monospace;
 }
 
+/* Theme: Christmas - Evergreen, berry red and gold */
+.theme-christmas {
+  --theme-bg: #0c2a1e;
+  --theme-bg-secondary: #8b1a1f;
+  --theme-card-bg: rgba(12, 42, 30, 0.7);
+  --theme-accent: #f6c453;
+  --theme-accent-secondary: #e5484d;
+  --theme-text: #fdfbf5;
+  --theme-text-muted: #f3d9a4;
+  --theme-border: rgba(246, 196, 83, 0.35);
+  --theme-divider: linear-gradient(90deg, transparent, #e5484d, #f6c453, #e5484d, transparent);
+  --theme-font: var(--font-inter), system-ui, sans-serif;
+  --theme-font-display: var(--font-inter), system-ui, sans-serif;
+}
+
 /* Workout animations */
 @keyframes ticker {
   0% {
@@ -382,6 +514,12 @@
 /* Vaporwave glow */
 .theme-vaporwave .retro-glow {
   text-shadow: 2px 2px 0 #ff71ce, -1px -1px 0 #00fff9;
+}
+
+/* Christmas: a soft drop shadow keeps gold text crisp under the snow */
+.theme-christmas .retro-glow,
+.theme-christmas .retro-title {
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
 }
 
 /* Matrix glow */

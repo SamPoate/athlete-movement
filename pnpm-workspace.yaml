@@ -1,0 +1,7 @@
+# Build scripts pnpm may run. None of these are needed by this app:
+# protobufjs only checks its own version, unrs-resolver ships prebuilt bindings,
+# and @firebase/util's script sets up Firebase Hosting defaults, which we don't use.
+allowBuilds:
+  '@firebase/util': false
+  protobufjs: false
+  unrs-resolver: false
