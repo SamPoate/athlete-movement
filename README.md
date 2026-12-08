@@ -76,8 +76,9 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 ### Prerequisites
 
 - Node 26 (the version Vercel builds with, set in `package.json` under `engines`)
-- pnpm 11, which Corepack installs from `package.json`
+- pnpm 11, which Corepack installs from `package.json` (Node 25 and later no longer bundle Corepack)
   ```sh
+  npm install --global corepack
   corepack enable
   ```
 
