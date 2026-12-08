@@ -20,6 +20,7 @@ import christmasHat from '@image/christmas-hat.png';
 
 export default function Home() {
   const [classes, setClasses] = useState<(IClass & { id: string })[]>([]);
+  const [classesLoaded, setClassesLoaded] = useState(false);
   const [workouts, setWorkouts] = useState<(IClassWorkout & { id: string })[]>([]);
 
   const cardId = useTypedSelector(state => state.app.cardId);
@@ -43,6 +44,7 @@ export default function Home() {
       });
 
       setClasses(allClasses);
+      setClassesLoaded(true);
     });
 
     return () => {
@@ -78,10 +80,11 @@ export default function Home() {
     };
   }, [cardId]);
 
-  // A TV can come back from a reload on a class that has since been deleted: drop back to the picker.
+  // A TV can come back from a reload on a class that has since been deleted or unpublished:
+  // drop back to the picker, which only lists published classes.
   useEffect(() => {
-    if (cardId && classes.length && !classes.some(c => c.id === cardId)) dispatch(setCardId(null));
-  }, [cardId, classes, dispatch]);
+    if (cardId && classesLoaded && !classes.some(c => c.id === cardId && c.published)) dispatch(setCardId(null));
+  }, [cardId, classes, classesLoaded, dispatch]);
 
   const getClassStyles = (title?: string) => {
     let color = 'text-white';
