@@ -15,7 +15,8 @@ export type Theme =
 
 // The theme the boards open in on a given date, or null to keep the default.
 // December opens in the Christmas theme; anyone can still pick another from the class screen.
-export const getSeasonalTheme = (date = new Date()): Theme | null => (date.getMonth() === 11 ? 'christmas' : null);
+export const getSeasonalTheme = (date = new Date()): Theme | null =>
+  date.getMonth() === 11 ? 'christmas' : null;
 
 interface AppState {
   cardId: string | null;
