@@ -92,9 +92,7 @@ const quotes = [
   }
 ];
 
-interface FooterProps {}
-
-export const Footer: React.FC<FooterProps> = () => {
+export const Footer: React.FC = () => {
   const dispatch = useTypedDispatch();
   const cardId = useTypedSelector(state => state.app.cardId);
   const [quoteIndex, setQuoteIndex] = useState(() => Math.floor(Math.random() * quotes.length));
@@ -115,7 +113,7 @@ export const Footer: React.FC<FooterProps> = () => {
         <button onClick={() => dispatch(setCardId(null))}>← Back</button>
         {cardId ? (
           <p key={quoteIndex} className='animate-quote text-center font-semibold text-white flex-1 mx-4'>
-            <span className='italic'>"{quotes[quoteIndex].text}"</span>
+            <span className='italic'>&ldquo;{quotes[quoteIndex].text}&rdquo;</span>
             <span className='ml-2 opacity-70'>- {quotes[quoteIndex].author}</span>
           </p>
         ) : null}

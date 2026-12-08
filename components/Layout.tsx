@@ -1,8 +1,6 @@
 import Image from 'next/image';
-import Alert from './Alert';
 import Footer from './Footer';
 import GymTicker from './GymTicker';
-import Meta from './Meta';
 import logo from '@image/logos/logo_lg.png';
 import { useTypedSelector } from '@redux/store';
 import cn from 'classnames';
@@ -11,18 +9,15 @@ import { useMediaQuery } from 'usehooks-ts';
 
 interface LayoutProps {
   children: React.ReactNode;
-  preview?: boolean;
 }
 
-export const Layout: React.FC<LayoutProps> = ({ children, preview }) => {
+export const Layout: React.FC<LayoutProps> = ({ children }) => {
   const theme = useTypedSelector(state => state.app.theme);
   const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
 
   return (
     <>
-      <Meta />
       <div className={cn('flex flex-col h-screen theme-text theme-bg theme-font', `theme-${theme}`)}>
-        <Alert preview={preview} />
         <div className='fixed h-full w-full theme-bg'>
           <Image
             src={logo}

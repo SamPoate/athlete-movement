@@ -36,10 +36,8 @@ export const GymTicker: React.FC = () => {
   };
 
   useEffect(() => {
-    if (!cardId || !isAprilFools()) {
-      setIsVisible(false);
-      return;
-    }
+    // Outside April Fools' Day, or with no board open, nothing is scheduled; the render guard below hides any headline.
+    if (!cardId || !isAprilFools()) return;
 
     // Random chance to show ticker (roughly every 2-5 minutes on average)
     const checkInterval = setInterval(() => {
